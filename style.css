@@ -1,0 +1,100 @@
+
+body {
+	font-family: Arial, sans-serif;
+	background: #f7f7f7;
+	margin: 0;
+	padding: 0;
+}
+
+.container {
+	max-width: 700px;
+	margin: 40px auto;
+	background: #fff;
+	padding: 30px 40px 40px 40px;
+	border-radius: 10px;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+	color: #333;
+	margin-top: 0;
+}
+
+form fieldset {
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 15px 20px;
+	margin-bottom: 20px;
+	background: #fafafa;
+}
+
+label {
+	display: block;
+	margin-bottom: 10px;
+	color: #222;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"] {
+	width: 100%;
+	padding: 7px 10px;
+	margin-top: 3px;
+	margin-bottom: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+button {
+	background: #4a90e2;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	padding: 8px 18px;
+	font-size: 1rem;
+	cursor: pointer;
+	margin-top: 5px;
+	margin-right: 8px;
+	transition: background 0.2s;
+}
+button:hover {
+	background: #357ab8;
+}
+
+#showsList {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 20px 0;
+}
+#showsList li {
+	background: #f0f4fa;
+	margin-bottom: 8px;
+	padding: 8px 12px;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+#showsList button {
+	background: #e94e77;
+	margin: 0;
+	padding: 4px 10px;
+	font-size: 0.95em;
+}
+#showsList button:hover {
+	background: #b83253;
+}
+
+#output {
+	width: 100%;
+	margin-top: 10px;
+	font-family: 'Fira Mono', 'Consolas', monospace;
+	font-size: 1em;
+	background: #f8f8f8;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	padding: 10px;
+	color: #222;
+	resize: vertical;
+}

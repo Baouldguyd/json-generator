@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Show JSON Generator</h1>
+      <form id="showForm">
+        <fieldset>
+          <legend>Show Data</legend>
+          <label>
+            Show Title:
+            <input
+              type="text"
+              id="show_title"
+              required
+              placeholder="e.g. mean_girls"
+            />
+            <span class="preview-label">(e.g. mean_girls)</span> </label
+          ><br />
+          <label>
+            Show Location:
+            <input
+              type="text"
+              id="show_location"
+              required
+              placeholder="e.g. sunderland"
+            />
+            <span class="preview-label">(e.g. sunderland)</span> </label
+          ><br />
+          <label>
+            Show Website:
+            <input
+              type="text"
+              id="show_website"
+              required
+              placeholder="e.g. atg_tickets"
+              value="ATG_tickets"
+            />
+            <span class="preview-label">(e.g. atg_tickets)</span> </label
+          ><br />
+          <label>
+            Show Ticket URL:
+            <input
+              type="url"
+              id="show_ticket_url"
+              required
+              placeholder="e.g. https://www.atgtickets.com/shows/mean-girls/sunderland-empire/calendar/2026-04-06"
+            />
+            <span class="preview-label"
+              >(e.g.
+              https://www.atgtickets.com/shows/mean-girls/sunderland-empire/calendar/2026-04-06)</span
+            > </label
+          ><br />
+          <label>
+            GCS File Name:
+            <input
+              type="text"
+              id="gcs_file_name"
+              required
+              placeholder="e.g. mean_girls_sunderland.csv"
+            />
+            <span class="preview-label"
+              >(e.g. mean_girls_sunderland.csv)</span
+            > </label
+          ><br />
+          <label>
+            Sourcetype:
+            <select id="sourcetype" required>
+              <option value="atg" selected>atg</option>
+              <!-- Add more options here if needed -->
+            </select>
+            <span class="preview-label">(e.g. atg)</span> </label
+          ><br />
+          <label>
+            Port:
+            <input type="number" id="port" required placeholder="e.g. 8093" />
+            <span class="preview-label">(e.g. 8093)</span> </label
+          ><br />
+          <button type="submit">Add Show</button>
+        </fieldset>
+      </form>
+      <div>
+        <h2>Shows List</h2>
+        <ul id="showsList"></ul>
+      </div>
+      <div>
+        <h2>Source Folder & Port Range</h2>
+        <label>Source Folder: <input type="text" id="source_folder" /></label
+        ><br />
+        <label>Port Range Start: <input type="number" id="port_start" /></label
+        ><br />
+        <label>Port Range End: <input type="number" id="port_end" /></label
+        ><br />
+      </div>
+      <button id="generateJson">Generate JSON</button>
+      <h2>Output</h2>
+      <textarea id="output" rows="20" cols="80" readonly></textarea>
+      <button id="copyJson" type="button">Copy JSON</button>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
