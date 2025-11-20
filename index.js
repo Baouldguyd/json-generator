@@ -1,3 +1,30 @@
+// Copy second refix instructions to clipboard
+document.getElementById('copyRefix2').addEventListener('click', function() {
+	const refix2 = document.getElementById('refixInstructions2');
+	refix2.select();
+	refix2.setSelectionRange(0, 99999); // For mobile
+	document.execCommand('copy');
+	this.textContent = 'Copied!';
+	setTimeout(() => { this.textContent = 'Copy Second Refix instructions (for file name issues)'; }, 1200);
+});
+// Copy refix instructions to clipboard
+document.getElementById('copyRefix').addEventListener('click', function() {
+	const refix = document.getElementById('refixInstructions');
+	refix.select();
+	refix.setSelectionRange(0, 99999); // For mobile
+	document.execCommand('copy');
+	this.textContent = 'Copied!';
+	setTimeout(() => { this.textContent = 'Copy Refix instructions (for file name issues)'; }, 1200);
+});
+// Copy automation instructions to clipboard
+document.getElementById('copyAutomation').addEventListener('click', function() {
+	const instructions = document.getElementById('automationInstructions');
+	instructions.select();
+	instructions.setSelectionRange(0, 99999); // For mobile
+	document.execCommand('copy');
+	this.textContent = 'Copied!';
+	setTimeout(() => { this.textContent = 'Copy automation instructions'; }, 1200);
+});
 // Store shows
 let shows = [];
 let editIndex = null; // Track which show is being edited
@@ -10,16 +37,44 @@ function formatInput(str) {
 // Add or edit show in list
 document.getElementById('showForm').addEventListener('submit', function(e) {
 	e.preventDefault();
+	const show_title = formatInput(document.getElementById('show_title').value);
+	const show_location = formatInput(document.getElementById('show_location').value);
+	const show_website = formatInput(document.getElementById('show_website').value);
+	const show_ticket_url = document.getElementById('show_ticket_url').value.trim();
+	const sourcetype = document.getElementById('sourcetype').value;
+	const gcs_file_name = document.getElementById('gcs_file_name').value.trim();
+	const port = parseInt(document.getElementById('port').value, 10);
+
+	// Validation for gcs_file_name
+	if (!gcs_file_name.endsWith('.csv')) {
+		alert('GCS File Name must end with .csv');
+		document.getElementById('gcs_file_name').focus();
+		return;
+	}
+	// Extract location from gcs_file_name (before .csv, after last _)
+	const match = gcs_file_name.match(/_([a-z0-9]+)\.csv$/i);
+	if (!match) {
+		alert('GCS File Name must be in the format ..._<location>.csv');
+		document.getElementById('gcs_file_name').focus();
+		return;
+	}
+	const fileLoc = match[1].toLowerCase();
+	if (fileLoc !== show_location) {
+		alert('The location in GCS File Name must match the Show Location. ("' + fileLoc + '" vs "' + show_location + '")');
+		document.getElementById('gcs_file_name').focus();
+		return;
+	}
+
 	const show = {
 		show_data: {
-			show_title: formatInput(document.getElementById('show_title').value),
-			show_location: formatInput(document.getElementById('show_location').value),
-			show_website: formatInput(document.getElementById('show_website').value),
-			show_ticket_url: document.getElementById('show_ticket_url').value.trim(),
-			sourcetype: document.getElementById('sourcetype').value, // already lowercased from select
-			gcs_file_name: document.getElementById('gcs_file_name').value.trim()
+			show_title,
+			show_location,
+			show_website,
+			show_ticket_url,
+			sourcetype,
+			gcs_file_name
 		},
-		port: parseInt(document.getElementById('port').value, 10)
+		port
 	};
 	if (editIndex !== null) {
 		shows[editIndex] = show;

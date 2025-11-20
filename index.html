@@ -101,6 +101,185 @@
       <h2>Output</h2>
       <textarea id="output" rows="20" cols="80" readonly></textarea>
       <button id="copyJson" type="button">Copy JSON</button>
+      <br /><br />
+      <div>
+        <textarea
+          id="automationInstructions"
+          rows="4"
+          cols="80"
+          readonly
+          style="margin-bottom: 8px"
+        >
+To begin the next phase of action
+-In the atg folder, make a copy of the current folder inside of it by duplicating it.
+- After duplication, you rename the latest copy to the current ${showActionName}
+
+As you get into the folder, you will Rename the following files there,
+
+a. `Dockerfile.fast_${show_title}_${show_location}_${sourcetype}`
+b. `Dockerfile.${show_title}_${show_location}_${sourcetype}`
+c. `${show_title}_${show_location}_${sourcetype}.py`
+d. `trig_${show_title}_${show_location}_${sourcetype}.py`
+
+after Renaming, follow the steps
+
+Step 1
+
+now proceed to the Dockerfile.fast file
+update the EXPOSE {PORT} 
+the line to start the server in line 13, you will update the trig and the current PORT the `trig_${show_title}_${show_location}_${sourcetype}` and the ${PORT}
+
+e.g CMD ["uvicorn", "trig_mean_girls_manchester_atg:app", "--host", "0.0.0.0", "--port", "8092"]
+
+
+STEP 2
+Go to the second dockerfile that ypou renamed earlier
+
+go to line 9 where you COPY and you replace it with these
+COPY {show_title}_${show_location}_${sourcetype}.py 
+
+and line 11
+CMD ["python", "mean_girls_manchester_atg.py"]
+
+STEP 3
+
+Enter the new renamed file of ${show_title}_${show_location}_${sourcetype}.py
+
+- go to line 102 and update the show url in the driver.get() to be
+driver.get(`${show_ticket_url}`)
+
+- go to line 902 and replace with file8["city"] = `${show_location}`
+- go to line 476 and update this string to be
+file2 = read_csv_from_gcs("development_awarri", "ovation-webscrape-holder/today_tix/${gcs_file_name}")
+
+- go to line 932 and update
+upload_to_gcs("development_awarri", file8, "ovation-webscrape-holder/today_tix/${gcs_file_name}")
+
+
+
+
+Step 4
+Move to the last file you renamed : trig_${show_title}_${show_location}_${sourcetype}.py
+and update this
+
+- Go to line 14 and 15 and replace with 
+SCRAPER_IMAGE = `${show_title}_${show_location}_${sourcetype}-scraper`
+SCRAPER_NAME = `${show_title}_${show_location}_${sourcetype}-run`
+
+
+Step 5
+Go to the readme file and update all of them to this
+
+cd ~/atg/${show_title}_${show_location}_${sourcetype}/
+- docker build -t todaytix_${show_title}_${show_location}_${sourcetype} -f Dockerfile.${show_title}_${show_location}_${sourcetype} .
+- run
+docker run -it --rm \
+  --name anonymous-run \
+  --network selenium-net \
+  -v $PWD/ENV.JSON:/app/ENV.JSON \
+  -e GOOGLE_APPLICATION_CREDENTIALS=/app/ENV.JSON \
+  todaytix_anonymous
+
+- detach mode:
+  docker run -d \
+  --name ${show_title}_${show_location}_${sourcetype}-run \
+  --network selenium-net \
+  -v $PWD/ENV.JSON:/app/ENV.JSON \
+  -e GOOGLE_APPLICATION_CREDENTIALS=/app/ENV.JSON \
+  todaytix_${show_title}_${show_location}_${sourcetype}
+
+  - stop and remove container:
+  docker stop ${show_title}_${show_location}_${sourcetype}-run
+  docker rm ${show_title}_${show_location}_${sourcetype}-run
+  docker logs -f ${show_title}_${show_location}_${sourcetype}-run
+
+
+docker build -t ${show_title}_${show_location}_${sourcetype}-fastapi -f Dockerfile.fast_${show_title}_${show_location}_${sourcetype} .
+
+docker build -t ${show_title}_${show_location}_${sourcetype}-scraper -f Dockerfile.${show_title}_${show_location}_${sourcetype} .
+
+docker run -p `${PORT}`:`${PORT}`     --name fast_${show_title}_${show_location}_${sourcetype}_app     --network selenium-net     -v /var/run/docker.sock:/var/run/docker.sock     ${show_title}_${show_location}_${sourcetype}-fastapi
+
+
+
+
+AFTER COMPLETING ALL THESE STEPS
+PROCEED TO THE TERMINAL AND RUN THIS
+
+- cd `${source_type}` and run it
+- cd `${show_title}_${show_location}_${source_type}`
+- then run this in the terminal
+
+docker build -t ${show_title}_${show_location}_${sourcetype}-fastapi -f Dockerfile.fast_${show_title}_${show_location}_${sourcetype} .
+
+docker build -t ${show_title}_${show_location}_${sourcetype}-scraper -f Dockerfile.${show_title}_${show_location}_${sourcetype} .
+
+docker run -p ${PORT}:${PORT}     --name fast_${show_title}_${show_location}_${sourcetype}_app     --network selenium-net     -v /var/run/docker.sock:/var/run/docker.sock     ${show_title}_${show_location}_${sourcetype}-fastapi
+</textarea
+        >
+        <br />
+        <button id="copyAutomation" type="button">
+          Copy automation instructions
+        </button>
+
+        <textarea
+          id="refixInstructions"
+          rows="4"
+          cols="80"
+          readonly
+          style="margin-bottom: 8px"
+        >
+REFIX INSTRUCTIONS
+Follow the instructions
+
+1. get to the readme of each folder in the atg, you will see their ports there,
+then use the folders names to create a new json called shows_fix_ports.json of their name and ports
+
+e.g:  "blood_brothers_brighton_atg": {
+    "port": 8103,
+    "gcs_file_name": "blood_brothers_brighton_atg.csv", "This will be picked in the blood_brothers_brighton_atg.py (e.g) " 
+    "show": "blood_brothers_brighton_atg"
+  }
+
+do it for each of the file
+
+
+        </textarea>
+        <br />
+        <textarea
+          id="refixInstructions2"
+          rows="4"
+          cols="80"
+          readonly
+          style="margin-bottom: 8px"
+        >
+
+        Step 1
+
+Go into the already folders in the atg
+
+and open the file of ${show}.py
+
+- go to line 476 and update this string to be
+file2 = read_csv_from_gcs("development_awarri", "ovation-webscrape-holder/today_tix/${gcs_file_name}")
+
+
+- go to line 932 and update to
+upload_to_gcs("development_awarri", file8, "ovation-webscrape-holder/today_tix/${gcs_file_name}")
+
+Now that we have it corrected,
+I want you to stop all their current deployments for their ${PORTS} and then re run them using a deployment script
+
+        </textarea>
+        <br />
+        <button id="copyRefix2" type="button">
+          Copy Second Refix instructions (for file name issues)
+        </button>
+
+        <button id="copyRefix2" type="button">
+          Copy Second Refix instructions (for file name issues)
+        </button>
+      </div>
     </div>
 
     <script src="index.js"></script>
