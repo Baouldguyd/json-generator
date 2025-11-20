@@ -219,9 +219,9 @@ docker run -p ${PORT}:${PORT}     --name fast_${show_title}_${show_location}_${s
         >
         <br />
         <button id="copyAutomation" type="button">
-          Copy automation instructions
+          Copy automation instructions (for new deployments)
         </button>
-
+        <br /><br />
         <textarea
           id="refixInstructions"
           rows="4"
@@ -246,6 +246,10 @@ do it for each of the file
 
         </textarea>
         <br />
+        <button id="copyRefix1" type="button">
+          Copy First Refix instructions (for file name issues)
+        </button>
+        <br /><br />
         <textarea
           id="refixInstructions2"
           rows="4"
@@ -272,9 +276,6 @@ I want you to stop all their current deployments for their ${PORTS} and then re 
 
         </textarea>
         <br />
-        <button id="copyRefix2" type="button">
-          Copy Second Refix instructions (for file name issues)
-        </button>
 
         <button id="copyRefix2" type="button">
           Copy Second Refix instructions (for file name issues)
