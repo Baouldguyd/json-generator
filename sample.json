@@ -2,107 +2,52 @@
   "shows": [
     {
       "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "sunderland", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/sunderland-empire/calendar/2026-04-06",
-        "sourcetype": "atg"
+        "show_title": "shen-yun",
+        "show_location": "oxford",
+        "show_website": "atg_tickets",
+        "show_ticket_url": "https://www.atgtickets.com/shows/shen-yun/new-theatre-oxford/calendar/2026-01-07",
+        "sourcetype": "atg",
+        "gcs_file_name": "shen-yun-oxford_atg.csv"
       },
-      "port": 8093
+      "port": 8274
     },
     {
       "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "bristol", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/bristol-hippodrome/calendar/2026-09-08",
-        "sourcetype": "atg"
+        "show_title": "shen-yun",
+        "show_location": "new_victoria",
+        "show_website": "atg_tickets",
+        "show_ticket_url": "https://www.atgtickets.com/shows/shen-yun/new-victoria-theatre/calendar/",
+        "sourcetype": "atg",
+        "gcs_file_name": "shen-yun-new-victoria_atg.csv"
       },
-      "port": 8094
+      "port": 8275
     },
     {
       "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "edinburgh", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/edinburgh-playhouse/calendar/2026-11-17",
-        "sourcetype": "atg"
+        "show_title": "shen-yun",
+        "show_location": "edinburgh",
+        "show_website": "atg_tickets",
+        "show_ticket_url": "https://www.atgtickets.com/shows/shen-yun/edinburgh-playhouse/calendar/",
+        "sourcetype": "atg",
+        "gcs_file_name": "shen-yun-edinburgh_atg.csv"
       },
-      "port": 8095
+      "port": 8276
     },
     {
       "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "birmingham", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/the-alexandra-theatre-birmingham/calendar/2026-12-14",
-        "sourcetype": "atg"
+        "show_title": "shen-yun",
+        "show_location": "regent",
+        "show_website": "atg_tickets",
+        "show_ticket_url": "https://www.atgtickets.com/shows/shen-yun/regent-theatre/calendar/",
+        "sourcetype": "atg",
+        "gcs_file_name": "shen-yun-regent_atg.csv"
       },
-      "port": 8096
-    },
-    {
-      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "glasgow", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/kings-theatre-glasgow/calendar/2026-06-29",
-        "sourcetype": "atg"
-      },
-      "port": 8097
-    },
-    {
-      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "liverpool", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/liverpool-empire/calendar/2026-10-19",
-        "sourcetype": "atg"
-      },
-      "port": 8098
-    },
-    {
-      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "woking", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/new-victoria-theatre/calendar/2026-04-27",
-        "sourcetype": "atg"
-      },
-      "port": 8099
-    },
-    {
-      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "wimbledon", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/new-wimbledon-theatre/calendar/2026-11-24",
-        "sourcetype": "atg"
-      },
-      "port": 8100
-    },    
-    {
-      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "oxford", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/new-theatre-oxford/calendar/2027-01-04",
-        "sourcetype": "atg"
-      },
-      "port": 8101
-    },
-{      "show_data": {
-        "show_title": "mean_girls",
-        "show_location": "milton", 
-        "show_website": "ATG_tickets",
-        "show_ticket_url": "https://www.atgtickets.com/shows/mean-girls/milton-keynes-theatre/calendar/2026-04-14",
-        "sourcetype": "atg"
-      },
-      "port": 8102
+      "port": 8277
     }
   ],
-  "source_folder": "mean_girls_stoke_atg",
+  "source_folder": "riverdance-30-the-new-generation-bristol_atg",
   "port_range": {
-    "start": 8093,
-    "end": 8102
+    "start": 8274,
+    "end": 8277
   }
 }

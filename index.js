@@ -85,7 +85,27 @@ document.getElementById('showForm').addEventListener('submit', function(e) {
 	}
 	updateShowsList();
 	this.reset();
+	// Optionally, update JSON output after add
+	generateJsonOutput();
 });
+
+function generateJsonOutput() {
+	const source_folder = document.getElementById('source_folder').value.trim();
+	const port_start = parseInt(document.getElementById('port_start').value, 10);
+	const port_end = parseInt(document.getElementById('port_end').value, 10);
+	const output = {
+		shows: shows,
+		source_folder: source_folder,
+		port_range: {
+			start: port_start,
+			end: port_end
+		}
+	};
+	document.getElementById('output').value = JSON.stringify(output, null, 2);
+	outputTextarea.readOnly = true;
+	editJsonBtn.textContent = 'Edit JSON';
+	isEditingJson = false;
+}
 
 // Copy JSON to clipboard
 document.getElementById('copyJson').addEventListener('click', function() {
@@ -168,20 +188,4 @@ editJsonBtn.addEventListener('click', function() {
 });
 
 // Generate JSON
-document.getElementById('generateJson').addEventListener('click', function() {
-	const source_folder = document.getElementById('source_folder').value.trim();
-	const port_start = parseInt(document.getElementById('port_start').value, 10);
-	const port_end = parseInt(document.getElementById('port_end').value, 10);
-	const output = {
-		shows: shows,
-		source_folder: source_folder,
-		port_range: {
-			start: port_start,
-			end: port_end
-		}
-	};
-	document.getElementById('output').value = JSON.stringify(output, null, 2);
-	outputTextarea.readOnly = true;
-	editJsonBtn.textContent = 'Edit JSON';
-	isEditingJson = false;
-});
+document.getElementById('generateJson').addEventListener('click', generateJsonOutput);
