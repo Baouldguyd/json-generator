@@ -58,12 +58,6 @@ document.getElementById('showForm').addEventListener('submit', function(e) {
 		document.getElementById('gcs_file_name').focus();
 		return;
 	}
-	const fileLoc = match[1].toLowerCase();
-	if (fileLoc !== show_location) {
-		alert('The location in GCS File Name must match the Show Location. ("' + fileLoc + '" vs "' + show_location + '")');
-		document.getElementById('gcs_file_name').focus();
-		return;
-	}
 
 	const show = {
 		show_data: {
